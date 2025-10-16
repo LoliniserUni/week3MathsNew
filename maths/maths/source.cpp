@@ -10,6 +10,7 @@ void printAllPres(float);
 void print2p(float);
 void print4p(float);
 void print8p(float);
+float pythag(float, float, float, float);
 
 int main(int argc, char** arv)
 {
@@ -105,8 +106,25 @@ int main(int argc, char** arv)
 	float valX;
 	float valY;
 	printf("Enter the values for the first coordinate in format x,y:\n");
+	scanf_s("%f,%f",&valX, &valY);
+
+	float valX2;
+	float valY2;
+	printf("\nEnter the values for the second coordinate in format x,y:\n");
+	scanf_s("%f,%f", &valX2, &valY2);
+
+	float dist = pythag(valX, valX2, valY, valY2);
+	printf("\nThe distance betweern point (%f;%f) and (%f;%f):\n",valX,valY,valX2,valY2);
+	printAllPres(dist);
 }
 
+float pythag(float x1, float x2, float y1, float y2) {
+	float xDiff = sub(x1,x2);
+	float yDiff = sub(y1, y2);
+
+	float distance = sqrtf(powf(xDiff,2.0) + powf(yDiff,2.0));
+	return distance;
+}
 float add(float x, float y) {
 	return x + y;
 }
